@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新手教程 - GalTrans | LunaTranslator 从零到精通</title>
+  <meta name="description" content="LunaTranslator 保姆级教程。从下载安装到配置 AI 翻译，手把手教你实现 GalGame 实时翻译。零基础也能学会。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      Gal<span>Trans</span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="guide.html" class="active">新手教程</a></li>
+      <li><a href="prompts.html">提示词库</a></li>
+      <li><a href="compare.html">模型对比</a></li>
+      <li><a href="resources.html">资源导航</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="index.html">首页</a> / 新手教程
+  </div>
+</div>
+
+<div class="page-header">
+  <h1>LunaTranslator 从零到精通</h1>
+  <p>零基础也没关系。跟着走，10 分钟搞定。</p>
+</div>
+
+<div class="article">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h4>目录</h4>
+    <ol>
+      <li><a href="#what">什么是 LunaTranslator？</a></li>
+      <li><a href="#install">下载与安装</a></li>
+      <li><a href="#first-run">第一次运行：基础设置</a></li>
+      <li><a href="#hook">HOOK 模式（推荐）</a></li>
+      <li><a href="#ocr">OCR 模式（备用）</a></li>
+      <li><a href="#ai-setup">配置 AI 翻译（关键步骤）</a></li>
+      <li><a href="#embed">内嵌翻译：让翻译直接显示在游戏里</a></li>
+      <li><a href="#offline">离线翻译方案（完全免费）</a></li>
+      <li><a href="#faq-section">常见问题</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <h2 id="what">1. 什么是 LunaTranslator？</h2>
+  <p><strong>LunaTranslator</strong> 是一款免费、开源的 GalGame / 视觉小说 <strong>实时翻译工具</strong>。</p>
+  <p>它能干什么？简单说：<strong>你打开游戏，它自动把日文/英文翻译成中文，显示在游戏画面上。</strong> 就像游戏自带官方中文一样。</p>
+
+  <div class="highlight-box">
+    <h4>💡 为什么现在是最好的时机？</h4>
+    <p>2023 年以前，机翻质量很差，读起来像外星语。但 2024-2025 年 AI 大模型（ChatGPT、Gemini、Claude）翻译质量飞跃式提升，<strong>已经接近人工汉化水平</strong>。搭配好的提示词，翻译效果甚至能保留角色的语气和性格。</p>
+  </div>
+
+  <p>LunaTranslator 支持三种工作模式：</p>
+  <ul>
+    <li><strong>HOOK 模式（首选）</strong>：直接从游戏内存提取文本，速度快、准确率高，还能把翻译嵌入游戏画面</li>
+    <li><strong>OCR 模式</strong>：通过截图识别文字再翻译，适用于无法 HOOK 的游戏（模拟器、某些新引擎）</li>
+    <li><strong>剪贴板模式</strong>：把游戏文本复制到剪贴板，自动翻译</li>
+  </ul>
+
+  <!-- Section 2 -->
+  <h2 id="install">2. 下载与安装</h2>
+
+  <div class="alert info">
+    <strong>⚠️ 重要：</strong>不要把 LunaTranslator 放在 C:\Program Files 等需要管理员权限的路径！直接放在 D 盘根目录或桌面文件夹即可。
+  </div>
+
+  <h3>下载地址</h3>
+  <ul>
+    <li><strong>GitHub 官方</strong>：<a href="https://github.com/HIllya51/LunaTranslator/releases" target="_blank" rel="noopener">github.com/HIllya51/LunaTranslator/releases</a></li>
+    <li><strong>百度网盘</strong>（备用）：见 <a href="resources.html">资源导航页</a></li>
+  </ul>
+
+  <h3>安装步骤</h3>
+  <ol>
+    <li>下载 <code>LunaTranslator.zip</code></li>
+    <li>解压到 <strong>纯英文路径</strong>（比如 <code>D:\LunaTranslator</code>）</li>
+    <li>双击 <code>LunaTranslator.exe</code> 运行</li>
+  </ol>
+  <p><strong>不需要安装！</strong> 解压即用。就是这么简单。</p>
+
+  <!-- Section 3 -->
+  <h2 id="first-run">3. 第一次运行：基础设置</h2>
+
+  <p>第一次打开 LunaTranslator，你会看到主窗口。先做三件事：</p>
+
+  <ol>
+    <li>
+      <p><strong>设置界面语言</strong>：点击右上角齿轮 → 找到 "GUI Language" → 选择 "简体中文"</p>
+    </li>
+    <li>
+      <p><strong>选择游戏</strong>：</p>
+      <ul>
+        <li>先启动你的 GalGame，进入有文字的界面</li>
+        <li>在 LunaTranslator 点击<strong>「选择游戏」按钮</strong>（链接图标 🔗）</li>
+        <li>在弹出的进程列表中，点选你的游戏 → OK</li>
+      </ul>
+    </li>
+    <li>
+      <p><strong>选择文本条目</strong>：LunaTranslator 会自动检测文本源，在弹出的列表中选一条有日文/英文的 → 点击「显示」即可看到翻译</p>
+    </li>
+  </ol>
+
+  <div class="alert success">
+    <strong>✅ 到此为止，你已经能看到翻译了！</strong> 但如果用的是默认翻译引擎（百度/Google），质量一般。想要「接近人工汉化」的质量，请继续看第 6 步。
+  </div>
+
+  <!-- Section 4 -->
+  <h2 id="hook">4. HOOK 模式详解（推荐首选）</h2>
+
+  <p>HOOK 模式的工作方式：直接「钩」进游戏进程的内存，把文本抓出来。优点是：</p>
+  <ul>
+    <li><strong>速度快</strong>：文本出现瞬间就翻译好了</li>
+    <li><strong>支持内嵌</strong>：翻译直接覆盖到游戏画面上</li>
+    <li><strong>不消耗额外性能</strong></li>
+  </ul>
+
+  <h3>如何判断能不能 HOOK？</h3>
+  <p>选择游戏后，如果 LunaTranslator 自动弹出了文本条目，说明 HOOK 成功了。如果没有任何反应，说明需要尝试 OCR 模式（见第 5 步）。</p>
+
+  <h3>主流引擎兼容性</h3>
+  <table>
+    <thead><tr><th>游戏引擎</th><th>HOOK 支持</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>Kirikiri（吉里吉里）</td><td><span class="badge good">完美</span></td><td>绝大多数 GalGame 用这个引擎</td></tr>
+      <tr><td>YU-RIS</td><td><span class="badge good">完美</span></td><td>柚子社等大批作品</td></tr>
+      <tr><td>Artemis / SystemC</td><td><span class="badge good">完美</span></td><td>八月社等</td></tr>
+      <tr><td>Unity</td><td><span class="badge mid">部分</span></td><td>新版可能需要 OCR</td></tr>
+      <tr><td>Ren'Py</td><td><span class="badge good">完美</span></td><td>欧美视觉小说主流引擎</td></tr>
+      <tr><td>RPG Maker</td><td><span class="badge mid">部分</span></td><td>老版本可用，新版建议 OCR</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Section 5 -->
+  <h2 id="ocr">5. OCR 模式（HOOK 失败的备选方案）</h2>
+
+  <p>当 HOOK 无法使用时，OCR 模式通过截图+文字识别来翻译。虽然比 HOOK 慢一点，但<strong>兼容性最好，几乎所有游戏都能用</strong>。</p>
+
+  <h3>OCR 设置步骤</h3>
+  <ol>
+    <li>在 LunaTranslator 中切换到 <strong>OCR 标签页</strong></li>
+    <li>选择 OCR 引擎：推荐 <strong>Windows OCR</strong>（系统自带，免费）或 <strong>manga-ocr</strong>（对日文识别更好）</li>
+    <li>框选游戏中的文字区域</li>
+    <li>设置 OCR 触发快捷键（默认可能是自动，也可以设置成按某个键触发）</li>
+  </ol>
+
+  <div class="alert warn">
+    <strong>⚠️ OCR 限制：</strong>不支持内嵌翻译，翻译会显示在 LunaTranslator 的独立窗口中。而且 OCR 对竖排文字的识别率较低，遇到竖排文本的游戏建议用 LunaTranslator 的「竖排文本转换」功能。
+  </div>
+
+  <!-- Section 6 -->
+  <h2 id="ai-setup">6. 配置 AI 翻译（⭐ 关键步骤）</h2>
+
+  <p>默认翻译引擎（百度、Google）的翻译质量只能说「能看懂」。要获得接近人工汉化的质量，<strong>必须接入 AI 大模型</strong>。</p>
+
+  <h3>6.1 获取 API Key</h3>
+  <p>你需要从 AI 服务商获取一个 API Key（密钥）。下面是目前最推荐的几个：</p>
+
+  <div class="content-card">
+    <h3><span style="color:var(--green);">💰 最便宜</span> · Google Gemini</h3>
+    <p>Gemini 目前提供大量免费额度，翻译质量极高，速度飞快。是<strong>性价比之王</strong>。</p>
+    <p><strong>获取方式</strong>：访问 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> → 创建 API Key</p>
+    <p><strong>费用</strong>：免费额度非常大方，一般玩家够用。超出后也很便宜。</p>
+  </div>
+
+  <div class="content-card">
+    <h3><span style="color:var(--blue);">⭐ 质量最高</span> · OpenAI ChatGPT (GPT-4o)</h3>
+    <p>翻译质量略优于 Gemini，尤其是对复杂剧情和角色语气的把握。但需要付费。</p>
+    <p><strong>获取方式</strong>：访问 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI Platform</a> → 创建 API Key</p>
+    <p><strong>费用</strong>：需要充值，翻译一部中等长度的 GalGame 大约花费 2-5 美元。</p>
+  </div>
+
+  <div class="content-card">
+    <h3><span style="color:var(--orange);">🇨🇳 国内可选</span> · DeepSeek</h3>
+    <p>国产 AI，不用翻墙，价格极低，翻译质量不错。适合不方便用国外服务的用户。</p>
+    <p><strong>获取方式</strong>：访问 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek 开放平台</a> → 创建 API Key</p>
+    <p><strong>费用</strong>：非常便宜，几块钱人民币翻译一部游戏。</p>
+  </div>
+
+  <h3>6.2 在 LunaTranslator 中配置 API</h3>
+  <ol>
+    <li>点击 LunaTranslator 的 <strong>「翻译设置」</strong>（齿轮图标旁）</li>
+    <li>在翻译引擎列表中选择你的 AI（如 <strong>「ChatGPT兼容接口」</strong> 或 <strong>「Gemini」</strong>）</li>
+    <li>填入你的 <strong>API Key</strong></li>
+    <li>填入选用的 <strong>模型名称</strong>（如 <code>gemini-2.5-pro</code>、<code>gpt-4o</code>、<code>deepseek-chat</code>）</li>
+    <li><strong>最重要的一步</strong>：填入翻译提示词（Prompt）！这直接决定了翻译质量。具体用什么提示词 → 看 <a href="prompts.html">提示词库</a></li>
+  </ol>
+
+  <div class="alert warn">
+    <strong>⚠️ 很多人卡在这一步：</strong>API Key 填对了，但忘了配置提示词（Prompt），导致翻译出来的东西和百度翻译没区别。提示词才是 AI 翻译的灵魂！
+  </div>
+
+  <!-- Section 7 -->
+  <h2 id="embed">7. 内嵌翻译：让翻译直接显示在游戏画面里</h2>
+
+  <p>这是 LunaTranslator 最酷的功能：<strong>翻译文字直接覆盖在游戏原本的文本框上</strong>，就像游戏自带了中文。</p>
+
+  <p>前提条件：使用 HOOK 模式。</p>
+
+  <ol>
+    <li>确保文本条目已选定且正常显示翻译</li>
+    <li>在 LunaTranslator 中找到 <strong>「内嵌」</strong> 选项（通常在文本条目设置区域）</li>
+    <li>点击启用</li>
+    <li>游戏画面上会直接显示中文翻译，覆盖在原文上方或替换原文</li>
+  </ol>
+
+  <p>你可以调整翻译文字的字体、大小、颜色、位置，让它完美适配你的游戏。</p>
+
+  <!-- Section 8 -->
+  <h2 id="offline">8. 离线翻译方案（完全免费）</h2>
+
+  <p>不想花钱买 API？或者网络条件不好？没问题，有离线方案：</p>
+
+  <h3>方案 A：Sakura 大模型（推荐）</h3>
+  <ul>
+    <li>专门为 GalGame / 轻小说翻译训练的 AI 模型</li>
+    <li>本地运行，不需要联网</li>
+    <li>翻译质量不错，尤其是日语术语处理</li>
+    <li>需要一台有独立显卡的电脑（显存 >= 4GB 体验较好）</li>
+    <li>LunaTranslator 已内置支持，选择 <strong>Sakura</strong> 作为翻译引擎即可</li>
+  </ul>
+
+  <h3>方案 B：Sugoi 翻译器</h3>
+  <ul>
+    <li>另一个离线日→中翻译模型</li>
+    <li>比 Sakura 轻量，配置要求更低</li>
+    <li>适合没有独立显卡的电脑</li>
+  </ul>
+
+  <div class="alert info">
+    <strong>💡 建议：</strong>有条件的先用 Gemini 免费额度，体验一下 AI 翻译的质量。觉得好用再考虑要不要折腾本地离线方案。离线方案需要一定配置和折腾能力。
+  </div>
+
+  <!-- Section 9 -->
+  <h2 id="faq-section">9. 常见问题</h2>
+
+  <div class="faq-item open">
+    <div class="faq-q">LunaTranslator 会被游戏检测为外挂吗？</div>
+    <div class="faq-a"><p>不会。LunaTranslator 只是读取游戏内存中的文本，不修改游戏数据，不属于外挂。玩单机 GalGame 完全不用担心。但<strong>如果是网游，不要使用任何 HOOK 工具</strong>。</p></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">翻译延迟很高怎么办？</div>
+    <div class="faq-a"><p>1) 检查网络连接（如果用在线 API）；2) 换 Gemini，比 ChatGPT 快很多；3) 在设置里减少「上下文行数」，让每次翻译的文本量变小。</p></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">有些游戏 HOOK 不到文本？</div>
+    <div class="faq-a"><p>尝试切换 HOOK 引擎（LunaTranslator 内置了多种 HOOK 引擎）。如果都不行，改用 OCR 模式。极少数游戏可能需要用剪贴板模式手动复制文本。</p></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">翻译出来的中文读起来怪怪的？</div>
+    <div class="faq-a"><p>99% 的情况是<strong>提示词没设置好</strong>。去 <a href="prompts.html">提示词库</a> 找你正在玩的游戏类型对应的提示词，复制粘贴进去，效果马上不一样。</p></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">安卓能用吗？</div>
+    <div class="faq-a"><p>LunaTranslator 有 Android 版本，但功能比 Windows 版少。安卓上更常用的方案是使用 <strong>Tyranor</strong> 模拟器 + 内置翻译，或者 <strong>Kirikiri2 安卓版</strong> 自带的翻译功能。</p></div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>GalTrans · GalGame AI 翻译资源站 · 为爱发电</p>
+  <p style="margin-top:4px;">教程还在持续完善中 · 有疑问？<a href="#">联系我们</a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
